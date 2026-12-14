@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140">
+  <rect width="240" height="140" rx="6" fill="#f9fbfa"/>
+  <text x="120" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.2" font-weight="700" fill="#222625">Collaborative Intelligence · AI Teammates</text>
+  <!-- Triangle of teammates -->
+  <line x1="120" y1="44" x2="64" y2="94" stroke="#2b4f82" stroke-width="1.8"/>
+  <line x1="120" y1="44" x2="176" y2="94" stroke="#205e58" stroke-width="1.8"/>
+  <line x1="64" y1="94" x2="176" y2="94" stroke="#b96550" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <!-- Center hub -->
+  <circle cx="120" cy="76" r="10" fill="#fff" stroke="#205e58" stroke-width="1.4"/>
+  <text x="120" y="79" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" fill="#205e58">Task</text>
+  <!-- Agent nodes -->
+  <circle cx="120" cy="44" r="13" fill="#eaeff8" stroke="#2b4f82" stroke-width="1.8"/>
+  <text x="120" y="47" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" fill="#2b4f82">A₁</text>
+  <circle cx="64" cy="94" r="13" fill="#e7f3ef" stroke="#205e58" stroke-width="1.8"/>
+  <text x="64" y="97" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" fill="#205e58">A₂</text>
+  <circle cx="176" cy="94" r="13" fill="#f8ece8" stroke="#b96550" stroke-width="1.8"/>
+  <text x="176" y="97" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" fill="#9c422c">H</text>
+  <!-- Dimension labels -->
+  <text x="38" y="62" font-family="Arial,sans-serif" font-size="7.5" fill="#5d6461">Pressure</text>
+  <text x="164" y="62" font-family="Arial,sans-serif" font-size="7.5" fill="#5d6461">Initiative</text>
+  <text x="120" y="106" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" fill="#9c422c">Conflict · Handoffs</text>
+  <text x="120" y="128" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" fill="#7a827e">240 tasks · 8 teamwork dimensions</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140">
+  <rect width="240" height="140" rx="6" fill="#f9fbfa"/>
+  <text x="120" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.2" font-weight="700" fill="#222625">DeepResearch Arena · Seminar Tasks</text>
+  <!-- Seminar source -->
+  <rect x="16" y="42" width="60" height="44" rx="5" fill="#eaeff8" stroke="#2b4f82" stroke-width="1.4"/>
+  <text x="46" y="60" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" fill="#2b4f82">200+</text>
+  <text x="46" y="73" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#2b4f82">Seminars</text>
+  <!-- MAHTG -->
+  <line x1="76" y1="64" x2="92" y2="64" stroke="#8a918e" stroke-width="1.6"/>
+  <rect x="94" y="42" width="54" height="44" rx="5" fill="#e7f3ef" stroke="#205e58" stroke-width="1.5"/>
+  <text x="121" y="61" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" fill="#205e58">MAHTG</text>
+  <text x="121" y="73" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" fill="#205e58">Multi-Agent</text>
+  <!-- Benchmark output -->
+  <line x1="148" y1="64" x2="164" y2="64" stroke="#8a918e" stroke-width="1.6"/>
+  <rect x="166" y="34" width="58" height="60" rx="5" fill="#fff" stroke="#205e58" stroke-width="1.5"/>
+  <text x="195" y="54" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#205e58">10,000+</text>
+  <text x="195" y="66" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#5d6461">Research Tasks</text>
+  <text x="195" y="81" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.8" font-weight="600" fill="#b96550">12 Disciplines</text>
+  <text x="120" y="124" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" fill="#7a827e">Leakage-free evaluation for Deep Research</text>
+</svg>

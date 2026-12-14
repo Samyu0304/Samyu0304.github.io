@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140">
+  <rect width="240" height="140" rx="6" fill="#f9fbfa"/>
+  <text x="120" y="20" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#222625">MedMisBench · Epistemic Resilience</text>
+  <!-- Clean context bar -->
+  <text x="20" y="48" font-family="Arial,sans-serif" font-size="9" fill="#5d6461">Clean Clinical QA</text>
+  <rect x="20" y="54" width="142" height="15" rx="3" fill="#205e58"/>
+  <text x="168" y="65" font-family="Arial,sans-serif" font-size="9.5" font-weight="700" fill="#205e58">71.1%</text>
+  <!-- Misleading context bar -->
+  <text x="20" y="88" font-family="Arial,sans-serif" font-size="9" fill="#5d6461">+ Misleading Context</text>
+  <rect x="20" y="94" width="76" height="15" rx="3" fill="#b96550"/>
+  <text x="102" y="105" font-family="Arial,sans-serif" font-size="9.5" font-weight="700" fill="#b96550">38.0%</text>
+  <!-- Drop annotation -->
+  <path d="M162 69 C162 84, 152 94, 134 99" fill="none" stroke="#b96550" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <text x="172" y="95" font-family="Arial,sans-serif" font-size="8.5" font-weight="600" fill="#9c422c">−33.1% drop</text>
+  <text x="120" y="128" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" fill="#7a827e">10,932 items · 48,889 misleading pairs</text>
+</svg>

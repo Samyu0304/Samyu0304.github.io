@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140">
+  <rect width="240" height="140" rx="6" fill="#f9fbfa"/>
+  <text x="120" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#222625">TraceDet · Denoising Action Trace</text>
+  <!-- Denoising step boxes -->
+  <rect x="18" y="34" width="34" height="22" rx="4" fill="#edf0ee" stroke="#9aa3a0"/>
+  <text x="35" y="48" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" fill="#5d6461">t = T</text>
+  <rect x="66" y="34" width="38" height="22" rx="4" fill="#f8ece8" stroke="#b96550" stroke-width="1.5"/>
+  <text x="85" y="48" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" fill="#9c422c">t = k</text>
+  <rect x="118" y="34" width="44" height="22" rx="4" fill="#f8ece8" stroke="#b96550" stroke-width="1.5"/>
+  <text x="140" y="48" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" fill="#9c422c">t = k−1</text>
+  <rect x="176" y="34" width="44" height="22" rx="4" fill="#e7f3ef" stroke="#205e58" stroke-width="1.5"/>
+  <text x="198" y="48" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" fill="#205e58">t = 0</text>
+  <!-- Arrows -->
+  <line x1="52" y1="45" x2="64" y2="45" stroke="#8a918e" stroke-width="1.4"/>
+  <line x1="104" y1="45" x2="116" y2="45" stroke="#b96550" stroke-width="1.6"/>
+  <line x1="162" y1="45" x2="174" y2="45" stroke="#8a918e" stroke-width="1.4"/>
+  <!-- Confidence trace plot -->
+  <line x1="22" y1="108" x2="218" y2="108" stroke="#cdd3d0" stroke-width="1"/>
+  <polyline points="24,100 60,94 92,80 130,74 166,70 212,68" fill="none" stroke="#205e58" stroke-width="2"/>
+  <polyline points="24,102 60,96 92,98 130,86 166,99 212,92" fill="none" stroke="#b96550" stroke-width="2" stroke-dasharray="4 2"/>
+  <text x="214" y="65" text-anchor="end" font-family="Arial,sans-serif" font-size="8" font-weight="600" fill="#205e58">Faithful</text>
+  <text x="214" y="103" text-anchor="end" font-family="Arial,sans-serif" font-size="8" font-weight="600" fill="#b96550">Hallucinated</text>
+  <text x="120" y="128" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" fill="#7a827e">+15.2% AUROC over single-step baselines</text>
+</svg>

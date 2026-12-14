@@ -1,302 +1,1102 @@
-<!DOCTYPE HTML>
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-  <title>Junchi Yu</title>
-  
-  <meta name="author" content="Junchi Yu">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-	
-  
-  <link href="https://netdna.bootstrapcdn.com/font-awesome/3.2.1/css/font-awesome.css" rel="stylesheet">
+  <meta name="author" content="Junchi Yu">
+  <meta name="description" content="Junchi Yu — Postdoctoral Researcher at TorrVision Group, University of Oxford. Research on AI for Science, AI Safety, LLM Reasoning, and Graph Learning.">
+  <title>Junchi Yu — University of Oxford</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" type="text/css" href="stylesheet.css">
+  <style>
+    :root {
+      --ink: #222625;
+      --muted: #5d6461;
+      --light: #8a918e;
+      --rule: #e4e7e5;
+      --bg: #ffffff;
+      --surface: #f7f8f7;
+      --accent: #205e58;
+      --accent-soft: #e9f2f0;
+      --link: #1f5c73;
+      --link-hover: #133c4c;
+      --badge-ai4s-bg: #e7f3ef;
+      --badge-ai4s-fg: #1d5d4e;
+      --badge-safety-bg: #f8ece8;
+      --badge-safety-fg: #9c422c;
+      --badge-llm-bg: #eaeff8;
+      --badge-llm-fg: #2b4f82;
+      --badge-graph-bg: #f1edf7;
+      --badge-graph-fg: #5c4080;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15.5px/1.68 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 44px 24px 64px;
+    }
+
+    /* Top Navigation */
+    .topnav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 13.5px;
+    }
+    .topnav-brand {
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .topnav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .topnav-links a {
+      color: var(--muted);
+    }
+    .topnav-links a:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    /* Hero / Profile */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 36px;
+      align-items: start;
+      margin-bottom: 42px;
+    }
+    .name-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0;
+      font: 700 34px/1.15 var(--serif);
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .name-cn {
+      height: 38px;
+      width: auto;
+      display: block;
+      opacity: 0.9;
+    }
+    .subtitle {
+      margin: 0 0 16px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .bio p {
+      margin: 0 0 13px;
+    }
+    .award-note {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 9px 13px;
+      border-radius: 0 6px 6px 0;
+      font-size: 14.5px;
+      margin: 14px 0 16px;
+    }
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      background: #fff;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .social-pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .social-pill svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+    .avatar-wrap img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--rule);
+      display: block;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Section Headings */
+    section {
+      margin-top: 44px;
+    }
+    h2 {
+      margin: 0 0 16px;
+      font: 700 22px/1.25 var(--serif);
+      letter-spacing: -0.015em;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    h2 .sub-link {
+      font: 400 13.5px var(--sans);
+      color: var(--muted);
+    }
+
+    /* Research Pillars */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pillar-card {
+      padding: 13px 14px;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s, background 0.15s;
+      text-align: left;
+    }
+    .pillar-card:hover {
+      border-color: var(--accent);
+      background: #fff;
+      transform: translateY(-1px);
+    }
+    .pillar-card strong {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .pillar-card span {
+      display: block;
+      font-size: 12.2px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* News */
+    .news-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-height: 240px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+    .news-list li {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px dashed #ecefed;
+      font-size: 14.5px;
+    }
+    .news-list li:last-child { border-bottom: 0; }
+    .news-date {
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      padding-top: 2px;
+    }
+    .tag-highlight {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: #fcebe6;
+      color: #a43b22;
+      margin-left: 4px;
+      vertical-align: 1px;
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 22px;
+    }
+    .filter-btn {
+      border: 1px solid var(--rule);
+      background: #fff;
+      color: var(--muted);
+      font: 500 13px/1 var(--sans);
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .filter-count {
+      opacity: 0.78;
+      font-size: 11.5px;
+      margin-left: 4px;
+    }
+
+    /* Publication Items */
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .pub-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 20px;
+      padding: 16px;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .pub-item:hover {
+      border-color: #c9d2ce;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+    .pub-item.featured {
+      border-color: #b7d3cc;
+      background: linear-gradient(180deg, #f9fcfb 0%, #ffffff 100%);
+    }
+    .pub-item.no-thumb {
+      grid-template-columns: 1fr;
+    }
+    .pub-item.hidden {
+      display: none;
+    }
+    .pub-thumb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid #edf0ee;
+      border-radius: 7px;
+      padding: 6px;
+      overflow: hidden;
+      min-height: 112px;
+    }
+    .pub-thumb img {
+      max-width: 100%;
+      max-height: 132px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 4px;
+    }
+    .pub-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .venue-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #eef1f0;
+      color: #2f3836;
+    }
+    .venue-pill.spotlight {
+      background: #fcebe6;
+      color: #a43b22;
+    }
+    .topic-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .topic-tag.ai4s { background: var(--badge-ai4s-bg); color: var(--badge-ai4s-fg); }
+    .topic-tag.safety { background: var(--badge-safety-bg); color: var(--badge-safety-fg); }
+    .topic-tag.llm { background: var(--badge-llm-bg); color: var(--badge-llm-fg); }
+    .topic-tag.graph { background: var(--badge-graph-bg); color: var(--badge-graph-fg); }
+
+    .pub-title {
+      font-weight: 650;
+      font-size: 15.8px;
+      line-height: 1.38;
+      color: var(--ink);
+      margin: 0 0 5px;
+    }
+    .pub-authors {
+      font-size: 13.8px;
+      color: var(--muted);
+      margin: 0 0 7px;
+      line-height: 1.5;
+    }
+    .pub-authors strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .pub-desc {
+      font-size: 13.6px;
+      color: var(--muted);
+      margin: 0 0 9px;
+      line-height: 1.5;
+    }
+    .pub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .pub-links a {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 5px;
+      border: 1px solid #d5dde0;
+      color: var(--link);
+      font-weight: 500;
+      background: #fff;
+    }
+    .pub-links a:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Service */
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      font-size: 14.5px;
+    }
+    .service-box {
+      padding: 15px 18px;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .service-box h3 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .service-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+    .service-box li { margin-bottom: 6px; }
+
+    /* Footer */
+    footer {
+      margin-top: 52px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+      font-size: 13px;
+      color: var(--light);
+    }
+    .flag-wrap {
+      margin-bottom: 14px;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .avatar-wrap {
+        order: -1;
+        max-width: 170px;
+      }
+      .pillars {
+        grid-template-columns: 1fr 1fr;
+      }
+      .pub-item {
+        grid-template-columns: 1fr;
+      }
+      .pub-thumb {
+        max-height: 160px;
+      }
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+      .news-list li {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+    }
+  </style>
 </head>
-
 <body>
-  <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-    <tr style="padding:0px">
-      <td style="padding:0px">
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          <tr style="padding:0px">
-            <td style="padding:2.5%;width:65%;vertical-align:middle">
-              <p style="text-align:center">
-                <name>Junchi Yu</name>
-		<img src="images/character.png" height="45" style="margin-bottom:-10px">
-            
-		<br>
-              </p>
-              <p>
-                I am a Postdoc Researcher at TorrVision Group, University of Oxford, working with Prof. <a href="https://scholar.google.com/citations?user=kPxa2w0AAAAJ&hl=zh-CN">Torr</a>. My research employs a graph-based approach to building trustworthy learning and reasoning systems, using Large Language Models and Graph Neural Networks while exploring their applications in scientific discovery.
-      		    </p>
-      		    <p>
-		I obtained my Ph.D. at the Institute of Automation, Chinese Academy of Sciences, advised by Prof. <a href="https://rhe-web.github.io/">Ran He</a>. I was a research intern at the AI4Science Team, Shanghai AI Lab, working with Dr. <a href = "https://scholar.google.com/citations?user=Ox6SxpoAAAAJ&hl=zh-CN">Dongzhan Zhou</a>. I was a research intern at the Machine Learning Center, Tencent AI LAB, working with Dr. <a href="https://scholar.google.com.hk/citations?user=6gIs5YMAAAAJ&hl=en&oi=ao">Tingyang Xu</a>, Dr. <a href="https://scholar.google.com.hk/citations?user=itezhEMAAAAJ&hl=en&oi=ao">Yu Rong</a>, Dr. <a href="https://yataobian.com/">Yatao Bian</a> and Prof. <a href="https://ranger.uta.edu/~huang/">Junzhou Huang</a>. I was a visiting student at the Department of Computer Science, Yale University, working with Prof. <a href="https://seas.yale.edu/faculty-research/faculty-directory/rex-zhitao-ying">Rex Ying</a>.
-              </p>
-	      <p>
-		<b>I am awarded the President Award of the Chinese Academy of Sciences (CAS), which is known as the highest award for graduate students in CAS</b>.
-              </p>
-		<p>
-		Feel free to drop me an e-mail if you would like to discuss and collaborate!
-                </p>
-	      <p>
-              
-               
-              </p>
-              <p style="text-align:center">
-                <a href="mailto:junchi.yu@eng.ox.ac.uk"><i class="icon-envelope"></i></a> &nbsp
-                <!-- <a href="files/CV.pdf"><i class="ai ai-cv"></i></a> &nbsp -->
-                <a href="https://scholar.google.com.hk/citations?user=gg8DmokAAAAJ&hl=en"><i class="ai ai-google-scholar"></i></a> &nbsp
-                <a href="https://github.com/Samyu0304"><i class="icon-github"></i></a>
-    
-              </p>
-            </td>
-            <td style="padding:2.5%;width:30%;max-width:30%">
-              <a href="images/junchiyu.jpg"><img style="width:100%;max-width:100%" alt="profile photo" src="images/junchiyu.jpg" class="hoverZoomLink"></a>
-            </td>
-          </tr>
-        </tbody></table>
-	
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+  <div class="container">
+    <nav class="topnav" aria-label="Primary navigation">
+      <a class="topnav-brand" href="#">Junchi Yu</a>
+      <div class="topnav-links">
+        <a href="#news">News</a>
+        <a href="#publications">Publications</a>
+        <a href="#service">Service</a>
+        <a href="https://samyu0304.github.io/confidential-science/" target="_blank" rel="noopener">HALO Blog ↗</a>
+      </div>
+    </nav>
 
-            <!-- <tr>
-            <td style="padding:20px;width:100%;vertical-align:middle">
-              <heading>News</heading>
-              <p>
-		2022
-                  <ul>
-                      <li>One paper was accepted to <a href="https://www2022.thewebconf.org/">WWW 2022</a>.</li>
-                  </ul>
-
-                2021
-                  <ul>
-                      <li>One paper was accepted to <a href="https://www.kdd.org/kdd2021/">KDD 2021</a>.</li>
-                      <li>One paper was accepted to <a href="https://www2021.thewebconf.org/">WWW 2021</a>.</li>
-                  </ul>
-              </p>
-            </td>
-          </tr> -->
-
-          <tr>
-              <td style="padding:20px;width:25%;vertical-align:middle">
-                <heading>Publications</heading>
-                (<a href="https://scholar.google.com.hk/citations?user=gg8DmokAAAAJ&hl=en"> Full Publication List </a>)
-        
-
-          </td>
-            </tr>
-        </tbody></table>
-
-	<table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-          <tr>
-          <td width="40%">
-            <img src="images/iclr-2024.png" alt="lft" height="140" style="border-style: none">
-          </td>
-              <td width="75%" valign="middle">
-                <papertitle>Thought Propagation: An Analogical Approach to Complex Reasoning with Large Language Models</papertitle>
-                <br>
-                <b>Junchi Yu</b>, Ran He, Rex Ying
-                <br>
-                <em>ICLR</em>, 2024 &nbsp 
-                <br>
-                <a href="https://openreview.net/pdf?id=SBoRhRCzM3">PDF</a> / <a href="https://github.com/Samyu0304/thought-propagation"> Code </a> 
-                <p>Improve the complex reasoning ability of LLMs in the graph, text, and 3D world by analogical reasoning.</p>
-              </td>
-        </tr>
-	
-        <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-          <tr>
-          <td width="40%">
-            <img src="images/kdd-23.png" alt="lft" height="140" style="border-style: none">
-          </td>
-              <td width="75%" valign="middle">
-                <papertitle>Rumor Detection with Diverse Counterfactual Evidences</papertitle>
-                <br>
-                Kaiwei Zhang, <b>Junchi Yu</b>, Haichao Shi, Jian Liang, Xiaoyu Zhang
-                <br>
-                <em>KDD</em>, 2023 &nbsp 
-                <br>
-                <a href="">PDF</a> / <a href="https://github.com/Vicinity111/DCE-RD"> Code </a> 
-                <p>A Robust and Interpretable Rumor Detection Method by Exploiting Diverse Counterfactual Evidences.</p>
-              </td>
-          </tr>
-
-
-        <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-          <tr>
-          <td width="40%">
-            <img src="images/cvpr-23.png" alt="lft" height="120" style="border-style: none">
-          </td>
-              <td width="75%" valign="middle">
-                <papertitle>LiSA: Mind the Label-shift of Augmentation-based Graph OOD Generalization</papertitle>
-                <br>
-                <b>Junchi Yu</b>, Jian Liang, Ran He
-                <br>
-                <em>CVPR</em>, 2023 &nbsp 
-                <br>
-                <a href="https://openaccess.thecvf.com/content/CVPR2023/papers/Yu_Mind_the_Label_Shift_of_Augmentation-Based_Graph_OOD_Generalization_CVPR_2023_paper.pdf">PDF</a> / <a href="https://github.com/Samyu0304/LiSA"> Code </a> 
-                <p>Practical Label-invariant Augmentation Framework for Graph Out-of-Distribution Generalization By Discovery of Diverse Label-invariant Subgraphs.</p>
-              </td>
-          </tr>
-	
-	
-        <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-          <tr>
-          <td width="40%">
-            <img src="images/pr-22.png" alt="lft" height="120" style="border-style: none">
-          </td>
-              <td width="75%" valign="middle">
-                <papertitle>Structure-aware conditional variational auto-encoder for constrained molecule optimization</papertitle>
-                <br>
-                <b>Junchi Yu</b>, Tingyang Xu, Yu Rong, Junzhou Huang, Ran He
-                <br>
-                <em>Pattern Recognition</em>, 2022 &nbsp 
-                <br>
-                <a href="https://www.sciencedirect.com/science/article/pii/S0031320322000620">PDF</a>
-                <p>VAE-based Molecule Optimization Framework with Limited Structural Modification to the Input Molecules.</p>
-              </td>
-          </tr>
-		
-        <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-          <tr>
-          <td width="40%">
-            <img src="images/cvpr-22.png" alt="lft" height="75" style="border-style: none">
-          </td>
-              <td width="75%" valign="middle">
-                
-                <papertitle>Improving Subgraph Recognition with Variational Graph Information Bottleneck</papertitle>
-                
-                <br>
-                <b>Junchi Yu</b>, Jie Cao, Ran He
-                <br>
-                <em>CVPR</em>, 2022 &nbsp 
-                <br>
-
-                <a href="https://openaccess.thecvf.com/content/CVPR2022/papers/Yu_Improving_Subgraph_Recognition_With_Variational_Graph_Information_Bottleneck_CVPR_2022_paper.pdf">PDF</a> / <a href="https://github.com/Samyu0304/VGIB"> Code </a> 
-
-                <p>A variational framework of our prior GIB with improved stability and training efficiency.</p>
-
-              </td>
-          </tr>
-		
-	<table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-          <tr>
-          <td width="40%">
-            <img src="images/pami-21.png" alt="lft" height="150" style="border-style: none">
-          </td>
-              <td width="75%" valign="middle">
-                
-                <papertitle> Recognizing Predictive Substructures with Subgraph Information Bottleneck </papertitle>
-                
-                <br>
-                <b>Junchi Yu</b>, Tingyang Xu, Yu Rong, Yatao Bian, Junzhou Huang, Ran He
-                <br>
-                <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, 2021 &nbsp
-                <br>
-                <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9537601">PDF</a> / <a href="https://github.com/Samyu0304/graph-information-bottleneck-for-Subgraph-Recognition"> Code </a> 
-                <p></p>
-                <p>An extended publication of GIB with more theoretic analysis on IB-Subgraph properties and the GIB optimization strategy. </p>
-              </td>
-          </tr>
-	
-	<table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-	  <tr>
-          <td width="40%">
-            <img src="images/iclr-21.png" alt="lft" height="190" style="border-style: none">
-          </td>
-              <td width="75%" valign="middle">
-                
-                <papertitle> Graph Information Bottleneck for Subgraph Recognition </papertitle>
-                
-                <br>
-                <b>Junchi Yu</b>, Tingyang Xu, Yu Rong, Yatao Bian, Junzhou Huang, Ran He
-                <br>
-                <em>ICLR</em>, 2021 &nbsp
-                <br>
-                <a href="https://openreview.net/pdf?id=bM4Iqfg8M2k">PDF</a> / <a href="https://github.com/Samyu0304/graph-information-bottleneck-for-Subgraph-Recognition"> Code </a> 
-                <p></p>
-                <p>An Information-theoretic framwork, namely Graph Information Bottleneck, for interpretable and robust graph learning. </p>
-              </td>
-          </tr>
-	
-	<table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-	<tr>
-          <td width="40%">
-            <img src="images/ijcai-19.png" alt="lft" height="130" style="border-style: none">
-          </td>
-              <td width="75%" valign="middle">
-                
-                <papertitle> Pose-preserving Cross Spectral Face Hallucination </papertitle>
-                
-                <br>
-                <b>Junchi Yu</b>, Jie Cao, Yi Li, Xiaofei Jia, Ran He
-                <br>
-                <em>IJCAI</em>, 2019 &nbsp
-                <br>
-                <a href="https://www.ijcai.org/proceedings/2019/0143.pdf">PDF</a>
-                <p></p>
-                <p>A generative framework for cross-domain face recognition. </p>
-              </td>
-          </tr>
-		
-        </tbody></table>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-            <td style="padding:20px;width:100%;vertical-align:middle">
-              <heading>Academic Service</heading>
-              <p>
-                Tutorial:
-                <br>
-                <a href="https://ai.tencent.com/ailab/ml/twgl/">Trustworthy Graph Learning: Reliability, Explainability, and Privacy Protection</a> @ KDD 2022,
-                <br>
-                <a href="https://ai.tencent.com/ailab/ml/WWW-Deep-Graph-Learning.html">Advanced Deep Graph Learning: Deeper, Faster, Robuster, and Unsupervised</a> @ WWW 2021.
-              </p>
-              <p>
-                Reviewer:
-                <br>
-                Journals: IEEE Transactions on Pattern Analysis and Machine Intelligence, Pattern Recognition.
-		<br>
-		Conferences: ICML, NeurIPS, ICLR, CVPR, Ph.D. Consortium@KDD.
-              </p>
-            </td>
-          </tr>
-        </table></tbody>
-
-		<table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-          <p align="center">
-		<a href="https://info.flagcounter.com/ID11"><img src="https://s01.flagcounter.com/map/ID11/size_t/txt_000000/border_CCCCCC/pageviews_0/viewers_0/flags_0/" alt="Flag Counter" border="0"></a>
+    <header class="hero">
+      <div class="bio">
+        <div class="name-row">
+          <h1>Junchi Yu</h1>
+          <img class="name-cn" src="images/character.png" alt="余俊驰">
+        </div>
+        <p class="subtitle">Postdoctoral Researcher · TorrVision Group, University of Oxford</p>
+        <p>
+          I am a Postdoctoral Researcher in the <a href="https://www.robots.ox.ac.uk/~tvg/" target="_blank" rel="noopener">TorrVision Group</a> at the Department of Engineering Science, University of Oxford, working with Prof. <a href="https://scholar.google.com/citations?user=kPxa2w0AAAAJ&hl=en" target="_blank" rel="noopener">Philip Torr</a>. My research focuses on building <strong>trustworthy AI systems and scientific agents</strong>, spanning <strong>AI for Science</strong>, <strong>AI Safety &amp; Confidentiality</strong>, <strong>LLM Reasoning &amp; Retrieval</strong>, and <strong>Graph Learning</strong>.
         </p>
-        </table>
+        <p>
+          Previously, I obtained my Ph.D. from the Institute of Automation, Chinese Academy of Sciences (CASIA), advised by Prof. <a href="https://rhe-web.github.io/" target="_blank" rel="noopener">Ran He</a>. I was a visiting student at Yale University working with Prof. <a href="https://seas.yale.edu/faculty-research/faculty-directory/rex-zhitao-ying" target="_blank" rel="noopener">Rex Ying</a>, and a research intern at the AI4Science Team (Shanghai AI Lab, with Dr. <a href="https://scholar.google.com/citations?user=Ox6SxpoAAAAJ&hl=en" target="_blank" rel="noopener">Dongzhan Zhou</a>) and Tencent AI Lab (with Dr. <a href="https://scholar.google.com.hk/citations?user=6gIs5YMAAAAJ&hl=en" target="_blank" rel="noopener">Tingyang Xu</a>, Dr. <a href="https://scholar.google.com.hk/citations?user=itezhEMAAAAJ&hl=en" target="_blank" rel="noopener">Yu Rong</a>, Dr. <a href="https://yataobian.com/" target="_blank" rel="noopener">Yatao Bian</a>, and Prof. <a href="https://ranger.uta.edu/~huang/" target="_blank" rel="noopener">Junzhou Huang</a>).
+        </p>
+        <div class="award-note">
+          Awarded the <strong>President Award of the Chinese Academy of Sciences (CAS)</strong>, the highest honor for graduate students at CAS. Feel free to reach out if you would like to discuss or collaborate!
+        </div>
+        <div class="social-row">
+          <a class="social-pill" href="mailto:junchi.yu@eng.ox.ac.uk">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5zm2.4 0L12 10.7 19.6 5H4.4zM20 7.2l-7.4 5.55a1 1 0 0 1-1.2 0L4 7.2V19h16V7.2z"/></svg>
+            Email
+          </a>
+          <a class="social-pill" href="https://scholar.google.com.hk/citations?user=gg8DmokAAAAJ&hl=en" target="_blank" rel="noopener">
+            <i class="ai ai-google-scholar" style="font-size:15px"></i>
+            Google Scholar
+          </a>
+          <a class="social-pill" href="https://github.com/Samyu0304" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+      <div class="avatar-wrap">
+        <a href="images/junchiyu.jpg">
+          <img src="images/junchiyu.jpg" alt="Junchi Yu portrait">
+        </a>
+      </div>
+    </header>
 
-        <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-          <tr>
-            <td>
-              <br>
-              <p align="center">
-                <!-- <font size="2"> -->
-                  Last updated June 2023.
-                <br>
-                <!-- <font size="2"> -->
-                  Template from <a href="https://jonbarron.info/">Jon Barron</a>.
-                <!-- </font> -->
-              </p>
+    <div class="pillars" aria-label="Research themes">
+      <button class="pillar-card" type="button" data-jump="ai4s">
+        <strong>AI for Science</strong>
+        <span>Confidential scientific agents, biomedical discovery &amp; molecular design.</span>
+      </button>
+      <button class="pillar-card" type="button" data-jump="safety">
+        <strong>AI Safety</strong>
+        <span>LLM unlearning, hallucination detection, multimodal attacks &amp; privacy.</span>
+      </button>
+      <button class="pillar-card" type="button" data-jump="llm">
+        <strong>LLM Reasoning &amp; Agents</strong>
+        <span>Collaborative agents, causal thinking, analogical reasoning &amp; retrieval.</span>
+      </button>
+      <button class="pillar-card" type="button" data-jump="graph">
+        <strong>Graph Learning</strong>
+        <span>Graph Information Bottleneck, OOD generalization &amp; subgraph recognition.</span>
+      </button>
+    </div>
 
-        </table>
+    <section id="news">
+      <h2>News</h2>
+      <ul class="news-list">
+        <li>
+          <span class="news-date">Dec 2026</span>
+          <span>Released <a href="https://samyu0304.github.io/confidential-science/" target="_blank" rel="noopener"><strong>Confidential Science &amp; HALO</strong></a>: studying how frontier AI agents leak unpublished scientific discoveries and how local–cloud orchestration protects them. <a href="https://samyu0304.github.io/confidential-science/" target="_blank" rel="noopener">[Blog]</a> <a href="https://github.com/Samyu0304/confidential-science" target="_blank" rel="noopener">[Code]</a></span>
+        </li>
+        <li>
+          <span class="news-date">Nov 2026</span>
+          <span>Invited to give a talk at the <strong>CAMS (中国医学科学院) Oxford Institute AI in Medicine Symposium</strong>, University of Oxford.</span>
+        </li>
+        <li>
+          <span class="news-date">Oct 2026</span>
+          <span>Invited to serve as an <strong>Area Chair</strong> for <strong>ICML 2027</strong>.</span>
+        </li>
+        <li>
+          <span class="news-date">Sep 2026</span>
+          <span>Invited to give a talk at Prof. Julian Knight's group at the University of Oxford.</span>
+        </li>
+        <li>
+          <span class="news-date">Sep 2026</span>
+          <span>Invited to give a talk at Prof. Xi Chen's group at Fudan University.</span>
+        </li>
+        <li>
+          <span class="news-date">Sep 2026</span>
+          <span>Three papers accepted to <strong>NeurIPS 2026</strong>: <em>The Alignment Curse</em>, <em>UnlearningSoup</em>, and <em>MedMisBench</em>.</span>
+        </li>
+        <li>
+          <span class="news-date">Aug 2026</span>
+          <span>Invited to serve as an <strong>Area Chair</strong> for <strong>ICLR 2027</strong>.</span>
+        </li>
+        <li>
+          <span class="news-date">May 2026</span>
+          <span>Three papers accepted to <strong>ICML 2026</strong>: <em>CausalGame</em> <span class="tag-highlight">Oral</span>, <em>Distinguishable Deletion</em>, and <em>Causal Fine-Tuning under Latent Confounded Shift</em>.</span>
+        </li>
+        <li>
+          <span class="news-date">Mar 2026</span>
+          <span>Invited to serve as an <strong>Area Chair</strong> for <strong>NeurIPS 2026</strong>.</span>
+        </li>
+        <li>
+          <span class="news-date">Jan 2026</span>
+          <span>Two papers accepted to <strong>ICLR 2026</strong>: <em>TraceDet</em> (hallucination detection for Diffusion LLMs) and <em>From What to Why</em> (multi-agent chemical reaction condition reasoning).</span>
+        </li>
+      </ul>
+    </section>
 
-        <!--
-        <script type="text/javascript">
-        var sc_project=12691142; 
-        var sc_invisible=1; 
-        var sc_security="b5064dc1"; 
-        </script>
-        <script type="text/javascript"
-        src="https://www.statcounter.com/counter/counter.js"
-        async></script>
-        <noscript><div class="statcounter"><a title="Web Analytics"
-        href="https://statcounter.com/" target="_blank"><img
-        class="statcounter"
-        src="https://c.statcounter.com/12691142/0/b5064dc1/1/"
-        alt="Web Analytics"
-        referrerPolicy="no-referrer-when-downgrade"></a></div></noscript> -->
+    <section id="publications">
+      <h2>
+        <span>Selected Publications <span style="font:400 13px var(--sans);color:var(--light);margin-left:6px">(* equal contribution, † corresponding author)</span></span>
+        <a class="sub-link" href="https://scholar.google.com.hk/citations?user=gg8DmokAAAAJ&hl=en" target="_blank" rel="noopener">Full list on Google Scholar ↗</a>
+      </h2>
 
-        
+      <div class="filter-bar" role="tablist" aria-label="Filter publications by research area">
+        <button class="filter-btn active" type="button" data-filter="ai4s">AI for Science <span class="filter-count" data-count="ai4s"></span></button>
+        <button class="filter-btn" type="button" data-filter="safety">AI Safety <span class="filter-count" data-count="safety"></span></button>
+        <button class="filter-btn" type="button" data-filter="llm">LLM Reasoning &amp; Agents <span class="filter-count" data-count="llm"></span></button>
+        <button class="filter-btn" type="button" data-filter="graph">Graph Learning <span class="filter-count" data-count="graph"></span></button>
+      </div>
+
+      <div class="pub-list">
+        <!-- 2026: Confidential Science & HALO -->
+        <article class="pub-item featured" data-topics="ai4s safety">
+          <div class="pub-thumb">
+            <img src="images/halo_demo.gif" alt="Direct Access vs HALO conceptual demo">
+          </div>
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill spotlight">Research Release · Dec 2026</span>
+              <span class="topic-tag ai4s">AI for Science</span>
+              <span class="topic-tag safety">AI Safety</span>
+            </div>
+            <h3 class="pub-title">The Confidentiality of Scientific Discovery in the Age of AI</h3>
+            <p class="pub-authors"><strong>Junchi Yu<sup>†</sup></strong>, Guanzhe Hong, Sean Wu, Yupeng Chen, Yongqiang Chen, Kevin Qinghong Lin, Hongjian Zhou, Sisi Qu, Ping Zhang, Julian Knight, Philip Torr</p>
+            <p class="pub-desc">Benchmarks how frontier AI coding agents (Claude Code, Codex) leak unpublished hypotheses and empirical findings across 55 biomedical single-cell tasks, and introduces <strong>HALO</strong> (Hybrid Agent via Local–Cloud Orchestration) to drive result leakage to near zero while recovering frontier utility.</p>
+            <div class="pub-links">
+              <a href="https://samyu0304.github.io/confidential-science/" target="_blank" rel="noopener">Research Blog</a>
+              <a href="https://github.com/Samyu0304/confidential-science" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2026: CUSP Scientific Forecasting -->
+        <article class="pub-item" data-topics="ai4s">
+          <div class="pub-thumb">
+            <img src="images/cusp-2026.jpg" alt="CUSP Suite overview">
+          </div>
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill">Preprint · 2026</span>
+              <span class="topic-tag ai4s">AI for Science</span>
+            </div>
+            <h3 class="pub-title">Scientific Reasoning Does Not Reliably Translate into Scientific Forecasting in Frontier AI</h3>
+            <p class="pub-authors">Sean Wu, Pan Lu, Yupeng Chen, Jonathan Bragg, Yutaro Yamada, Peter Clark, David Clifton, Philip Torr<sup>†</sup>, James Zou<sup>†</sup>, <strong>Junchi Yu<sup>†</sup></strong></p>
+            <p class="pub-desc">Introduces <strong>CUSP</strong>, a temporally grounded scientific forecasting benchmark across eight disciplines, revealing that strong retrospective mechanistic reasoning in frontier AI does not translate into reliable feasibility or timeline forecasting.</p>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2605.22681" target="_blank" rel="noopener">arXiv</a>
+              <a href="https://github.com/SeanWu25/cusp-scientific-foresight" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2026: MedMisBench -->
+        <article class="pub-item" data-topics="ai4s safety">
+          <div class="pub-thumb">
+            <img src="images/medmisbench-2026.svg" alt="MedMisBench Epistemic Resilience">
+          </div>
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill">NeurIPS 2026</span>
+              <span class="topic-tag ai4s">AI for Science</span>
+              <span class="topic-tag safety">AI Safety</span>
+            </div>
+            <h3 class="pub-title">MedMisBench: Measuring Epistemic Resilience of LLMs Under Misleading Medical Context</h3>
+            <p class="pub-authors">Hongjian Zhou, X. Zou, J. Wu, Sean Wu, <strong>Junchi Yu</strong>, B. M. Segal, T. E. Niebuhr, S. Amro, et al.</p>
+            <p class="pub-desc">Large-scale benchmark (10,932 medical items and 48,889 misleading context pairs) measuring whether clinical LLMs and medical agents maintain sound judgment under adversarial or misleading clinical contexts.</p>
+            <div class="pub-links">
+              <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=gg8DmokAAAAJ&citation_for_view=gg8DmokAAAAJ:YFjsv_pBGBYC" target="_blank" rel="noopener">Paper</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2026: The Alignment Curse -->
+        <article class="pub-item no-thumb" data-topics="">
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill">NeurIPS 2026 · E&amp;D Track</span>
+            </div>
+            <h3 class="pub-title">The Alignment Curse: Modality Alignment Supercharges Audio Attacks via Text Transfer</h3>
+            <p class="pub-authors">Yupeng Chen, <strong>Junchi Yu</strong>, Aoxi Liu, Baoyuan Wu, Philip Torr, Adel Bibi</p>
+            <p class="pub-desc">Shows that tight text–audio alignment in omni-modal models inadvertently transfers mature text jailbreaks into the audio modality, creating attacks stronger than native audio perturbations.</p>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2602.02557" target="_blank" rel="noopener">arXiv</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2026: UnlearningSoup -->
+        <article class="pub-item no-thumb" data-topics="">
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill">NeurIPS 2026</span>
+            </div>
+            <h3 class="pub-title">UnlearningSoup: Is Repeated Tuning Necessary for Large Language Model Unlearning?</h3>
+            <p class="pub-authors">Puning Yang, Qizhou Wang, <strong>Junchi Yu</strong>, Bo Han, Xiuying Chen</p>
+            <p class="pub-desc">Reveals shared weight-space basins across LLM unlearning runs and introduces model-souping strategies that bypass expensive repeated hyperparameter tuning.</p>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2609.37076" target="_blank" rel="noopener">arXiv</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2026: Collaborative Intelligence -->
+        <article class="pub-item" data-topics="llm">
+          <div class="pub-thumb">
+            <img src="images/collabintel-2026.svg" alt="Collaborative Intelligence AI Teammates">
+          </div>
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill">Preprint · 2026</span>
+              <span class="topic-tag llm">LLM Reasoning &amp; Agents</span>
+            </div>
+            <h3 class="pub-title">Measuring AI Agents as Teammates with Collaborative Intelligence</h3>
+            <p class="pub-authors">Sean Wu, Aneesh Pappu, Jiaru Zou, Yubin Kim, Yuncong Mao, Hongjian Zhou, <strong>Junchi Yu</strong>, Jieneng Chen, James Zou</p>
+            <p class="pub-desc">Introduces the Collaborative Intelligence Benchmark (240 tasks across 8 teamwork dimensions—pressure, conflict, initiative, and handoffs) to evaluate how well frontier AI agents function as real teammates.</p>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2611.02633" target="_blank" rel="noopener">arXiv</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2026: CausalGame -->
+        <article class="pub-item" data-topics="llm">
+          <div class="pub-thumb">
+            <img src="images/causalgame-2026.svg" alt="CausalGame SCM Interventions">
+          </div>
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill spotlight">ICML 2026 · Oral</span>
+              <span class="topic-tag llm">LLM Reasoning &amp; Agents</span>
+            </div>
+            <h3 class="pub-title">CausalGame: Benchmarking Causal Thinking of LLM Agents in Games</h3>
+            <p class="pub-authors">Zhenhao Chen, Yongqiang Chen, Chenxi Liu, <strong>Junchi Yu</strong>, Xiangchen Song, Zijian Li, Jialin Li, Philip Torr, Bo Han, Kun Zhang</p>
+            <p class="pub-desc">Interactive simulation benchmark grounded in structural causal models to test whether LLM agents can design interventions and uncover causal relationships under confounders and selection bias.</p>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2607.04293" target="_blank" rel="noopener">arXiv</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2026: Distinguishable Deletion -->
+        <article class="pub-item no-thumb" data-topics="">
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill">ICML 2026</span>
+            </div>
+            <h3 class="pub-title">Distinguishable Deletion: Unifying Knowledge Erasure and Refusal for Large Language Model Unlearning</h3>
+            <p class="pub-authors">Puning Yang, <strong>Junchi Yu</strong>, Qizhou Wang, Philip Torr, Bo Han, Xiuying Chen</p>
+            <p class="pub-desc">Unifies latent-space knowledge erasure and energy-based refusal so unlearned LLMs neither leak hazardous knowledge nor degrade general utility.</p>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2605.16776" target="_blank" rel="noopener">arXiv</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2026: Causal Fine-Tuning -->
+        <article class="pub-item no-thumb" data-topics="">
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill">ICML 2026</span>
+            </div>
+            <h3 class="pub-title">Causal Fine-Tuning under Latent Confounded Shift</h3>
+            <p class="pub-authors">Jialin Yu, Yuxiang Zhou, Haoxuan Li, <strong>Junchi Yu</strong>, Mengyue Yang, Yulan He, Nevin L. Zhang, Philip Torr, Ricardo Silva</p>
+            <p class="pub-desc">Addresses distribution shift with unobserved confounders during foundation-model fine-tuning through causal adaptation.</p>
+          </div>
+        </article>
+
+        <!-- 2026: TraceDet -->
+        <article class="pub-item" data-topics="safety">
+          <div class="pub-thumb">
+            <img src="images/tracedet-2026.svg" alt="TraceDet Denoising Action Trace">
+          </div>
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill">ICLR 2026</span>
+              <span class="topic-tag safety">AI Safety</span>
+            </div>
+            <h3 class="pub-title">TraceDet: Hallucination Detection from the Decoding Trace of Diffusion Large Language Models</h3>
+            <p class="pub-authors">Shenxu Chang*, <strong>Junchi Yu*</strong>, Weixing Wang, Yongqiang Chen, Jialin Yu, Philip Torr, Jindong Gu</p>
+            <p class="pub-desc">Models the multi-step denoising trajectory of Diffusion LLMs as an action trace to detect hallucinations, improving AUROC by +15.2% over single-step baselines.</p>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2510.01274" target="_blank" rel="noopener">arXiv</a>
+              <a href="https://github.com/chang-sx/TraceDet" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2026: From What to Why -->
+        <article class="pub-item" data-topics="ai4s">
+          <div class="pub-thumb">
+            <img src="images/chemreason-2026.svg" alt="From What to Why Reaction Reasoning">
+          </div>
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill">ICLR 2026</span>
+              <span class="topic-tag ai4s">AI for Science</span>
+            </div>
+            <h3 class="pub-title">From What to Why: A Multi-Agent System for Evidence-Based Chemical Reaction Condition Reasoning</h3>
+            <p class="pub-authors">C. Yang, J. Lu, H. Wan, <strong>Junchi Yu</strong>, F. Qin</p>
+            <p class="pub-desc">Multi-agent reasoning framework that grounds chemical reaction condition prediction in mechanistic and literature evidence rather than black-box pattern matching.</p>
+            <div class="pub-links">
+              <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=gg8DmokAAAAJ&citation_for_view=gg8DmokAAAAJ:HDshCWvjkbEC" target="_blank" rel="noopener">Paper</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2026: DeepResearch Arena -->
+        <article class="pub-item" data-topics="ai4s">
+          <div class="pub-thumb">
+            <img src="images/deepresearch-2026.svg" alt="DeepResearch Arena Seminar Tasks">
+          </div>
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill">AAAI 2026</span>
+              <span class="topic-tag ai4s">AI for Science</span>
+            </div>
+            <h3 class="pub-title">DeepResearch Arena: The First Exam of LLMs' Research Abilities via Seminar-Grounded Tasks</h3>
+            <p class="pub-authors">Haiyuan Wan, Chen Yang, <strong>Junchi Yu</strong>, Meiqi Tu, Jiaxuan Lu, Di Yu, Jianbao Cao, Ben Gao, Jiaqing Xie, Aoran Wang, Wenlong Zhang, Philip Torr, Dongzhan Zhou</p>
+            <p class="pub-desc">Introduces a large-scale benchmark of over 10,000 seminar-grounded research tasks across 12 disciplines to evaluate multi-stage research capabilities of LLM agents.</p>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2509.01396" target="_blank" rel="noopener">arXiv</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2026: TDGNet -->
+        <article class="pub-item" data-topics="safety graph">
+          <div class="pub-thumb">
+            <img src="images/tdgnet-2026.svg" alt="TDGNet Temporal Dynamic Graphs">
+          </div>
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill spotlight">EMNLP 2026 · Oral (Main)</span>
+              <span class="topic-tag safety">AI Safety</span>
+              <span class="topic-tag graph">Graph Learning</span>
+            </div>
+            <h3 class="pub-title">TDGNet: Hallucination Detection in Diffusion Language Models via Temporal Dynamic Graphs</h3>
+            <p class="pub-authors">A. Hemmat, Philip Torr, Yongqiang Chen, <strong>Junchi Yu<sup>†</sup></strong></p>
+            <p class="pub-desc">Models the iterative denoising process of diffusion language models as temporal dynamic graphs to accurately detect hallucinations.</p>
+            <div class="pub-links">
+              <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=gg8DmokAAAAJ&cstart=20&pagesize=80&citation_for_view=gg8DmokAAAAJ:iH-uZ7U-co4C" target="_blank" rel="noopener">Paper</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2025: Reasoning via Video -->
+        <article class="pub-item" data-topics="llm">
+          <div class="pub-thumb">
+            <img src="images/vrbench-2025.svg" alt="VR-Bench Reasoning via Video">
+          </div>
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill">Preprint · 2025</span>
+              <span class="topic-tag llm">LLM Reasoning &amp; Agents</span>
+            </div>
+            <h3 class="pub-title">Reasoning via Video: The First Evaluation of Video Models' Reasoning Abilities through Maze-Solving Tasks</h3>
+            <p class="pub-authors">Chen Yang, Haiyuan Wan, Y. Peng, X. Cheng, Z. Yu, J. Zhang, <strong>Junchi Yu<sup>†</sup></strong>, X. Yu, X. Zheng, et al.</p>
+            <p class="pub-desc">Systematically evaluates the spatial and multi-step reasoning capabilities of frontier video generation models through maze-solving benchmarks.</p>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2511.15065" target="_blank" rel="noopener">arXiv</a>
+              <a href="https://imyangc7.github.io/VRBench_Web/" target="_blank" rel="noopener">Project</a>
+              <a href="https://github.com/FoundationAgents/VR-Bench" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2025: GraphFlow / KG-RAG -->
+        <article class="pub-item" data-topics="llm graph">
+          <div class="pub-thumb">
+            <img src="images/graphflow-2025.svg" alt="GraphFlow Flow-Matching KG-RAG">
+          </div>
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill spotlight">NeurIPS 2025 · Spotlight</span>
+              <span class="topic-tag llm">LLM Reasoning &amp; Agents</span>
+              <span class="topic-tag graph">Graph Learning</span>
+            </div>
+            <h3 class="pub-title">Can Knowledge-Graph-based Retrieval Augmented Generation Really Retrieve What You Need?</h3>
+            <p class="pub-authors"><strong>Junchi Yu</strong>, Yujie Liu, Jindong Gu, Philip Torr, Dongzhan Zhou</p>
+            <p class="pub-desc">Introduces <strong>GraphFlow</strong>, a flow-matching framework for accurate and diverse multi-step retrieval over text-rich knowledge graphs, outperforming strong KG-RAG baselines on STaRK.</p>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2510.16582" target="_blank" rel="noopener">arXiv</a>
+              <a href="https://github.com/Samyu0304/GraphFlow" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2024: Thought Propagation -->
+        <article class="pub-item" data-topics="llm">
+          <div class="pub-thumb">
+            <img src="images/iclr-2024.png" alt="Thought Propagation">
+          </div>
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill">ICLR 2024</span>
+              <span class="topic-tag llm">LLM Reasoning &amp; Agents</span>
+            </div>
+            <h3 class="pub-title">Thought Propagation: An Analogical Approach to Complex Reasoning with Large Language Models</h3>
+            <p class="pub-authors"><strong>Junchi Yu</strong>, Ran He, Rex Ying</p>
+            <p class="pub-desc">Improves complex LLM reasoning across graphs, text, and 3D planning via structured analogical reasoning over related problems.</p>
+            <div class="pub-links">
+              <a href="https://openreview.net/pdf?id=SBoRhRCzM3" target="_blank" rel="noopener">PDF</a>
+              <a href="https://github.com/Samyu0304/thought-propagation" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2023: LiSA -->
+        <article class="pub-item" data-topics="graph">
+          <div class="pub-thumb">
+            <img src="images/cvpr-23.png" alt="LiSA Graph OOD">
+          </div>
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill">CVPR 2023</span>
+              <span class="topic-tag graph">Graph Learning</span>
+            </div>
+            <h3 class="pub-title">LiSA: Mind the Label-shift of Augmentation-based Graph OOD Generalization</h3>
+            <p class="pub-authors"><strong>Junchi Yu</strong>, Jian Liang, Ran He</p>
+            <p class="pub-desc">Practical label-invariant augmentation framework for graph out-of-distribution generalization by discovering diverse label-invariant subgraphs.</p>
+            <div class="pub-links">
+              <a href="https://openaccess.thecvf.com/content/CVPR2023/papers/Yu_Mind_the_Label_Shift_of_Augmentation-Based_Graph_OOD_Generalization_CVPR_2023_paper.pdf" target="_blank" rel="noopener">PDF</a>
+              <a href="https://github.com/Samyu0304/LiSA" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2023: Rumor Detection -->
+        <article class="pub-item" data-topics="safety graph">
+          <div class="pub-thumb">
+            <img src="images/kdd-23.png" alt="DCE-RD">
+          </div>
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill">KDD 2023</span>
+              <span class="topic-tag safety">AI Safety</span>
+              <span class="topic-tag graph">Graph Learning</span>
+            </div>
+            <h3 class="pub-title">Rumor Detection with Diverse Counterfactual Evidences</h3>
+            <p class="pub-authors">Kaiwei Zhang, <strong>Junchi Yu</strong>, Haichao Shi, Jian Liang, Xiaoyu Zhang</p>
+            <p class="pub-desc">A robust and interpretable rumor detection method exploiting diverse counterfactual evidences on propagation graphs.</p>
+            <div class="pub-links">
+              <a href="https://dl.acm.org/doi/10.1145/3580305.3599494" target="_blank" rel="noopener">Paper</a>
+              <a href="https://github.com/Vicinity111/DCE-RD" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2022: Molecule Optimization -->
+        <article class="pub-item" data-topics="graph">
+          <div class="pub-thumb">
+            <img src="images/pr-22.png" alt="Molecule Optimization">
+          </div>
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill">Pattern Recognition · 2022</span>
+              <span class="topic-tag graph">Graph Learning</span>
+            </div>
+            <h3 class="pub-title">Structure-aware Conditional Variational Auto-Encoder for Constrained Molecule Optimization</h3>
+            <p class="pub-authors"><strong>Junchi Yu</strong>, Tingyang Xu, Yu Rong, Junzhou Huang, Ran He</p>
+            <p class="pub-desc">VAE-based molecular optimization framework achieving target property improvements with constrained structural modification.</p>
+            <div class="pub-links">
+              <a href="https://www.sciencedirect.com/science/article/pii/S0031320322000620" target="_blank" rel="noopener">PDF</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2022: VGIB -->
+        <article class="pub-item" data-topics="graph">
+          <div class="pub-thumb">
+            <img src="images/cvpr-22.png" alt="VGIB">
+          </div>
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill">CVPR 2022</span>
+              <span class="topic-tag graph">Graph Learning</span>
+            </div>
+            <h3 class="pub-title">Improving Subgraph Recognition with Variational Graph Information Bottleneck</h3>
+            <p class="pub-authors"><strong>Junchi Yu</strong>, Jie Cao, Ran He</p>
+            <p class="pub-desc">A variational formulation of Graph Information Bottleneck with substantially improved optimization stability and training efficiency.</p>
+            <div class="pub-links">
+              <a href="https://openaccess.thecvf.com/content/CVPR2022/papers/Yu_Improving_Subgraph_Recognition_With_Variational_Graph_Information_Bottleneck_CVPR_2022_paper.pdf" target="_blank" rel="noopener">PDF</a>
+              <a href="https://github.com/Samyu0304/VGIB" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2021: TPAMI GIB -->
+        <article class="pub-item" data-topics="graph">
+          <div class="pub-thumb">
+            <img src="images/pami-21.png" alt="TPAMI Subgraph IB">
+          </div>
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill">IEEE TPAMI · 2021</span>
+              <span class="topic-tag graph">Graph Learning</span>
+            </div>
+            <h3 class="pub-title">Recognizing Predictive Substructures with Subgraph Information Bottleneck</h3>
+            <p class="pub-authors"><strong>Junchi Yu</strong>, Tingyang Xu, Yu Rong, Yatao Bian, Junzhou Huang, Ran He</p>
+            <p class="pub-desc">Extended journal version of GIB with theoretical analysis of IB-Subgraph properties and optimization guarantees.</p>
+            <div class="pub-links">
+              <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9537601" target="_blank" rel="noopener">PDF</a>
+              <a href="https://github.com/Samyu0304/graph-information-bottleneck-for-Subgraph-Recognition" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2021: ICLR GIB -->
+        <article class="pub-item" data-topics="graph">
+          <div class="pub-thumb">
+            <img src="images/iclr-21.png" alt="ICLR GIB">
+          </div>
+          <div>
+            <div class="pub-meta-top">
+              <span class="venue-pill">ICLR 2021</span>
+              <span class="topic-tag graph">Graph Learning</span>
+            </div>
+            <h3 class="pub-title">Graph Information Bottleneck for Subgraph Recognition</h3>
+            <p class="pub-authors"><strong>Junchi Yu</strong>, Tingyang Xu, Yu Rong, Yatao Bian, Junzhou Huang, Ran He</p>
+            <p class="pub-desc">Information-theoretic framework (Graph Information Bottleneck) for interpretable and robust graph representation learning.</p>
+            <div class="pub-links">
+              <a href="https://openreview.net/pdf?id=bM4Iqfg8M2k" target="_blank" rel="noopener">PDF</a>
+              <a href="https://github.com/Samyu0304/graph-information-bottleneck-for-Subgraph-Recognition" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="service">
+      <h2>Academic Service</h2>
+      <div class="service-grid">
+        <div class="service-box">
+          <h3>Tutorials</h3>
+          <ul>
+            <li><a href="https://ai.tencent.com/ailab/ml/twgl/" target="_blank" rel="noopener">Trustworthy Graph Learning: Reliability, Explainability, and Privacy Protection</a> @ KDD 2022</li>
+            <li><a href="https://ai.tencent.com/ailab/ml/WWW-Deep-Graph-Learning.html" target="_blank" rel="noopener">Advanced Deep Graph Learning: Deeper, Faster, Robuster, and Unsupervised</a> @ WWW 2021</li>
+          </ul>
+        </div>
+        <div class="service-box">
+          <h3>Area Chair &amp; Reviewer</h3>
+          <ul>
+            <li><strong>Area Chair:</strong> NeurIPS 2026, ICLR 2027, ICML 2027</li>
+            <li><strong>Conference Reviewer:</strong> ICML, NeurIPS, ICLR, CVPR, KDD (Ph.D. Consortium)</li>
+            <li><strong>Journal Reviewer:</strong> IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), Pattern Recognition</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="flag-wrap">
+        <a href="https://info.flagcounter.com/ID11"><img src="https://s01.flagcounter.com/map/ID11/size_t/txt_000000/border_CCCCCC/pageviews_0/viewers_0/flags_0/" alt="Flag Counter" border="0"></a>
+      </div>
+      <div>Last updated December 2026 · Junchi Yu</div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const items = [...document.querySelectorAll('.pub-item')];
+      const buttons = [...document.querySelectorAll('.filter-btn')];
+      const pillars = [...document.querySelectorAll('.pillar-card')];
+
+      // Populate counts dynamically
+      const counts = { all: items.length, ai4s: 0, safety: 0, llm: 0, graph: 0 };
+      items.forEach(el => {
+        const topics = (el.dataset.topics || '').split(/\s+/).filter(Boolean);
+        topics.forEach(t => { if (t in counts) counts[t]++; });
+      });
+      document.querySelectorAll('.filter-count').forEach(span => {
+        const k = span.dataset.count;
+        if (k in counts) span.textContent = `(${counts[k]})`;
+      });
+
+      function setFilter(topic) {
+        buttons.forEach(b => b.classList.toggle('active', b.dataset.filter === topic));
+        items.forEach(el => {
+          const topics = (el.dataset.topics || '').split(/\s+/);
+          const show = topic === 'all' || topics.includes(topic);
+          el.classList.toggle('hidden', !show);
+        });
+      }
+
+      buttons.forEach(btn => btn.addEventListener('click', () => setFilter(btn.dataset.filter)));
+      pillars.forEach(card => card.addEventListener('click', () => {
+        setFilter(card.dataset.jump);
+        document.getElementById('publications').scrollIntoView({ behavior: 'smooth' });
+      }));
+      setFilter('ai4s');
+    })();
+  </script>
 </body>
 </html>

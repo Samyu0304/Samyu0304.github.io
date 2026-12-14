@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140">
+  <rect width="240" height="140" rx="6" fill="#f9fbfa"/>
+  <text x="120" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.2" font-weight="700" fill="#222625">GraphFlow · Flow-Matching KG-RAG</text>
+  <!-- Flow paths -->
+  <path d="M44 70 C74 70, 82 44, 114 44" fill="none" stroke="#205e58" stroke-width="2.8" opacity="0.85"/>
+  <path d="M44 70 C74 70, 82 96, 114 96" fill="none" stroke="#5c4080" stroke-width="2.4" opacity="0.8"/>
+  <path d="M114 44 C146 44, 156 48, 192 48" fill="none" stroke="#205e58" stroke-width="2.6"/>
+  <path d="M114 96 C146 96, 156 90, 192 90" fill="none" stroke="#5c4080" stroke-width="2.2"/>
+  <path d="M114 44 C146 44, 156 70, 192 70" fill="none" stroke="#9aa3a0" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <!-- Query node -->
+  <circle cx="44" cy="70" r="13" fill="#eaeff8" stroke="#2b4f82" stroke-width="1.8"/>
+  <text x="44" y="74" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" font-weight="700" fill="#2b4f82">Q</text>
+  <!-- Intermediate nodes -->
+  <circle cx="114" cy="44" r="9" fill="#e7f3ef" stroke="#205e58" stroke-width="1.6"/>
+  <circle cx="114" cy="96" r="9" fill="#f1edf7" stroke="#5c4080" stroke-width="1.6"/>
+  <!-- Retrieved answer nodes -->
+  <circle cx="192" cy="48" r="10" fill="#205e58"/>
+  <text x="192" y="51" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" font-weight="700" fill="#fff">A₁</text>
+  <circle cx="192" cy="90" r="10" fill="#5c4080"/>
+  <text x="192" y="93" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" font-weight="700" fill="#fff">A₂</text>
+  <circle cx="192" cy="70" r="6" fill="#edf0ee" stroke="#9aa3a0"/>
+  <text x="120" y="126" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" fill="#7a827e">NeurIPS 2025 Spotlight · +10% on STaRK</text>
+</svg>

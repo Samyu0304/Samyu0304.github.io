@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140">
+  <rect width="240" height="140" rx="6" fill="#f9fbfa"/>
+  <text x="120" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.2" font-weight="700" fill="#222625">VR-Bench · Reasoning via Video</text>
+  <!-- Frame 1 -->
+  <rect x="16" y="34" width="56" height="56" rx="4" fill="#fff" stroke="#2b4f82" stroke-width="1.3"/>
+  <path d="M26 44 h36 v36 h-36 z M38 44 v24 M50 56 v24" fill="none" stroke="#9aa3a0" stroke-width="1.5"/>
+  <circle cx="32" cy="50" r="3.5" fill="#205e58"/>
+  <text x="44" y="104" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#5d6461">Frame 1</text>
+  <!-- Frame 2 -->
+  <rect x="92" y="34" width="56" height="56" rx="4" fill="#fff" stroke="#2b4f82" stroke-width="1.3"/>
+  <path d="M102 44 h36 v36 h-36 z M114 44 v24 M126 56 v24" fill="none" stroke="#9aa3a0" stroke-width="1.5"/>
+  <polyline points="108,50 108,74 120,74 120,56" fill="none" stroke="#205e58" stroke-width="2"/>
+  <circle cx="120" cy="56" r="3.5" fill="#205e58"/>
+  <text x="120" y="104" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#5d6461">Frame t</text>
+  <!-- Frame 3 -->
+  <rect x="168" y="34" width="56" height="56" rx="4" fill="#e7f3ef" stroke="#205e58" stroke-width="1.6"/>
+  <path d="M178 44 h36 v36 h-36 z M190 44 v24 M202 56 v24" fill="none" stroke="#9aa3a0" stroke-width="1.5"/>
+  <polyline points="184,50 184,74 196,74 196,50 208,50 208,74" fill="none" stroke="#205e58" stroke-width="2.2"/>
+  <circle cx="208" cy="74" r="3.8" fill="#b96550"/>
+  <text x="196" y="104" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" font-weight="700" fill="#205e58">Goal ✓</text>
+  <line x1="74" y1="62" x2="88" y2="62" stroke="#8a918e" stroke-width="1.4"/>
+  <line x1="150" y1="62" x2="164" y2="62" stroke="#8a918e" stroke-width="1.4"/>
+  <text x="120" y="126" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" fill="#7a827e">Evaluating spatial reasoning in video models</text>
+</svg>
